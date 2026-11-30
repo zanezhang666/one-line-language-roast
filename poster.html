@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-Line Language Roast — JavaScript</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #0d0b12;
+    color: #f5f1e8;
+    font-family: Georgia, "Times New Roman", serif;
+    overflow: hidden;
+  }
+  .slide { display: none; height: 100vh; width: 100vw; padding: 64px 72px; position: relative; }
+  .slide.active { display: flex; flex-direction: column; justify-content: center; }
+  .kicker {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px; letter-spacing: 4px; text-transform: uppercase;
+    color: #f5c518; margin-bottom: 28px;
+  }
+  .roast {
+    font-size: 56px; line-height: 1.25; font-weight: 700; max-width: 1050px;
+  }
+  .roast .lang { color: #f5c518; }
+  .roast .code { font-family: "Courier New", monospace; font-size: 46px; color: #7dd3a8; }
+  .proof {
+    margin-top: 40px; display: inline-block;
+    font-family: "Courier New", monospace; font-size: 22px;
+    background: #1a1626; border: 1px solid #3a3350; border-radius: 10px;
+    padding: 16px 22px; color: #c9c2d8; width: fit-content;
+  }
+  .proof b { color: #7dd3a8; font-weight: 700; }
+  .meta {
+    margin-top: 44px; font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px; color: #9a93ad; letter-spacing: 1px;
+  }
+  .meta span { color: #f5f1e8; }
+  .spot {
+    position: absolute; top: -180px; right: -120px; width: 520px; height: 520px;
+    background: radial-gradient(circle, rgba(245,197,24,0.16), transparent 65%);
+    pointer-events: none;
+  }
+  /* Slide 2 — the receipt (terminal proof) */
+  .term {
+    background: #14101d; border: 1px solid #3a3350; border-radius: 14px;
+    padding: 36px 40px; max-width: 980px; width: 100%;
+    font-family: "Courier New", monospace; font-size: 26px; line-height: 1.7;
+  }
+  .term .prompt { color: #7dd3a8; }
+  .term .out { color: #f5f1e8; }
+  .term .dim { color: #8a83a0; }
+  .caption {
+    margin-top: 32px; font-size: 30px; line-height: 1.4; max-width: 980px;
+    font-style: italic; color: #d8d2e6;
+  }
+  .caption .lang { color: #f5c518; font-style: normal; font-weight: 700; }
+  /* Slide 3 — stage card */
+  .card {
+    border: 2px solid #f5c518; border-radius: 18px; padding: 56px 60px;
+    max-width: 1020px; background: #14101d;
+  }
+  .card .roast { font-size: 48px; }
+  .mic {
+    font-family: "Helvetica Neue", Arial, sans-serif; font-size: 15px;
+    letter-spacing: 4px; text-transform: uppercase; color: #f5c518; margin-top: 36px;
+  }
+  .mic span { color: #9a93ad; letter-spacing: 1px; text-transform: none; }
+</style>
+</head>
+<body>
+  <section class="slide" id="slide-1">
+    <div class="spot"></div>
+    <p class="kicker">One-Line Language Roast &middot; make.fun</p>
+    <p class="roast"><span class="lang">JavaScript</span> still insists
+      <span class="code">typeof null</span> is <span class="code">'object'</span>
+      &mdash; a typo from 1995 it never fixed, and it runs your bank now.</p>
+    <p class="proof">node &gt; <b>typeof null</b> &nbsp; // &rarr; "object" &nbsp;since 1995</p>
+    <p class="meta"><span>110 / 160</span> characters &middot; one line &middot; one language &middot; $2 bounty</p>
+  </section>
+
+  <section class="slide" id="slide-2">
+    <p class="kicker">Exhibit A &mdash; the bug is real, run it yourself</p>
+    <div class="term">
+      <p><span class="prompt">$</span> node -e <span class="dim">"console.log(typeof null)"</span></p>
+      <p><span class="out">object</span></p>
+      <p><span class="prompt">$</span> node -e <span class="dim">"console.log(typeof undefined)"</span></p>
+      <p><span class="out">undefined</span></p>
+      <p class="dim"># null is not an object. JavaScript just never admitted the typo.</p>
+    </div>
+    <p class="caption"><span class="lang">JavaScript</span> still insists typeof null is
+      'object' &mdash; a typo from 1995 it never fixed, and it runs your bank now.</p>
+  </section>
+
+  <section class="slide" id="slide-3">
+    <p class="kicker">Live from the comedy club &middot; one mic, one line</p>
+    <div class="card">
+      <p class="roast"><span class="lang">JavaScript</span> still insists
+        <span class="code">typeof null</span> is <span class="code">'object'</span>
+        &mdash; a typo from 1995 it never fixed, and it runs your bank now.</p>
+      <p class="mic">&#127908; One-Line Language Roast <span>&mdash; the language is named, the quirk is real, the punch lands last.</span></p>
+    </div>
+  </section>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const n = params.get("slide") || "1";
+  const el = document.getElementById("slide-" + n) || document.getElementById("slide-1");
+  el.classList.add("active");
+</script>
+</body>
+</html>
